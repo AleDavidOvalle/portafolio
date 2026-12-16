@@ -140,7 +140,7 @@ export const CONTENT: Record<Lang, Content> = {
         'Soy desarrollador fullstack con enfoque en backend. Me gusta tomar un problema real, entenderlo con las personas que lo viven y convertirlo en software que se use todos los días.',
         'Así nació mi proyecto más grande: la plataforma de gestión escolar del Colegio Uziel Querit, que desarrollé solo, de principio a fin. Empezó como un prototipo de matrícula y, cuando el colegio lo aprobó, creció a cuatro módulos con ocho roles. Levanté los requerimientos con la rectoría y la secretaría, diseñé la base de datos en PostgreSQL, construí la API en NestJS y el frontend en Angular, y lo puse en producción con sus copias de seguridad.',
         'Después construí Agenda, un sistema de citas en .NET y SQL Server, para resolver bien un problema concreto: que dos personas no puedan reservar el mismo turno, aunque lo intenten a la vez.',
-        'Ya terminé mis estudios de Ingeniería de Sistemas en la Universidad Popular del Cesar y solo espero la fecha de grado, así que estoy disponible de inmediato. Busco mi primer rol de tiempo completo, en Bogotá o en remoto, en un equipo donde pueda aportar desde el primer día y seguir creciendo junto a gente con más experiencia.',
+        'Ya terminé las materias de Ingeniería de Sistemas en la Universidad Popular del Cesar y me gradúo en junio de 2027. Estoy disponible de inmediato para trabajar tiempo completo. Busco mi primer rol profesional, en Bogotá o en remoto, en un equipo donde pueda aportar desde el primer día y seguir creciendo junto a gente con más experiencia.',
       ],
       traitsTitle: 'Cómo trabajo',
       traits: [
@@ -303,7 +303,7 @@ export const CONTENT: Record<Lang, Content> = {
     },
     credentials: {
       title: 'Formación', script: 'y credenciales',
-      eduLabel: 'Universidad', degree: 'Ingeniería de Sistemas', school: 'Universidad Popular del Cesar', eduPeriod: '2019 – 2026', eduNote: 'Pendiente de grado',
+      eduLabel: 'Universidad', degree: 'Ingeniería de Sistemas', school: 'Universidad Popular del Cesar', eduPeriod: '2019 – 2027', eduNote: 'Grado: junio 2027',
       certLabel: 'Certificación', cert: 'Google Cloud Computing Foundations', issuer: 'Google Cloud · verificable en Credly', certCta: 'Ver credencial',
       langLabel: 'Idiomas', langs: [{ label: 'Español', value: 'Nativo' }, { label: 'Inglés', value: 'B1' }],
     },
@@ -339,7 +339,7 @@ export const CONTENT: Record<Lang, Content> = {
         'I am a backend-leaning fullstack developer. I like taking a real problem, understanding it with the people who live it, and turning it into software they use every day.',
         'That is how my biggest project started: the school management platform for Colegio Uziel Querit, which I built on my own from start to finish. It began as an enrollment prototype and, once the school approved it, grew into four modules with eight roles. I gathered requirements with the principal and the registrar, designed the PostgreSQL database, built the NestJS API and the Angular frontend, and put it into production with its backups.',
         'Then I built Agenda, a booking system in .NET and SQL Server, to solve one specific problem properly: two people can never book the same slot, even if they try at the same time.',
-        'I have completed my Systems Engineering studies at Universidad Popular del Cesar and am only waiting for my graduation date, so I am available immediately. I am looking for my first full-time role, in Bogotá or remote, on a team where I can contribute from day one and keep growing alongside more experienced people.',
+        'I have completed my Systems Engineering coursework at Universidad Popular del Cesar and will graduate in June 2027. I am available immediately for full-time work. I am looking for my first professional role, in Bogotá or remote, on a team where I can contribute from day one and keep growing alongside more experienced people.',
       ],
       traitsTitle: 'How I work',
       traits: [
@@ -502,7 +502,7 @@ export const CONTENT: Record<Lang, Content> = {
     },
     credentials: {
       title: 'Education', script: 'and credentials',
-      eduLabel: 'University', degree: 'B.S. in Systems Engineering', school: 'Universidad Popular del Cesar', eduPeriod: '2019 – 2026', eduNote: 'Graduation pending',
+      eduLabel: 'University', degree: 'B.S. in Systems Engineering', school: 'Universidad Popular del Cesar', eduPeriod: '2019 – 2027', eduNote: 'Graduating June 2027',
       certLabel: 'Certification', cert: 'Google Cloud Computing Foundations', issuer: 'Google Cloud · verifiable on Credly', certCta: 'View credential',
       langLabel: 'Languages', langs: [{ label: 'Spanish', value: 'Native' }, { label: 'English', value: 'B1' }],
     },
