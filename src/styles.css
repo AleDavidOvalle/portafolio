@@ -200,11 +200,14 @@ kbd { font-family: var(--f-mono); font-size: 11px; border: 1px solid var(--line)
 
 /* featured case */
 .case { border: 1px solid var(--line); background: var(--jungle); }
+.case + .case { margin-top: 56px; }
+.case-link { justify-self: start; }
 .case-top { display: grid; grid-template-columns: 1.25fr 1fr; }
 .case-media { padding: 24px; border-right: 1px dashed var(--line); display: grid; gap: 12px; align-content: start; min-width: 0; }
 .cover { position: relative; display: block; width: 100%; padding: 0; border: 2px solid var(--night); background: #fff; cursor: zoom-in; box-shadow: 8px 8px 0 var(--night); text-align: left; transition: transform .2s; }
 .cover:hover { transform: translate(-2px, -2px); }
-.cover img { width: 100%; height: auto; }
+.cover img { width: 100%; height: auto; aspect-ratio: 1350 / 618; object-fit: cover; object-position: top; }
+#case-agenda .cover img { aspect-ratio: 4 / 3; }
 .browser { display: flex; gap: 5px; padding: 7px 9px; background: #dfe3e2; border-bottom: 1px solid #c7cccb; }
 .browser i { width: 8px; height: 8px; border-radius: 50%; background: #aab2b0; }
 .badge-live { position: absolute; top: 34px; right: -10px; background: var(--vice); color: #fff; font-family: var(--f-display); font-weight: 900; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; padding: 5px 12px; border: 2px solid var(--night); transform: rotate(5deg); }
@@ -221,7 +224,7 @@ kbd { font-family: var(--f-mono); font-size: 11px; border: 1px solid var(--line)
 .case-meta div:last-child { border-bottom: 0; }
 .case-meta dt { font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); padding-top: 3px; }
 .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.metrics div { display: grid; gap: 2px; }
+.metrics div { display: grid; gap: 2px; align-content: start; }
 .metrics b { font-family: var(--f-display); font-weight: 900; font-size: 44px; line-height: 1; color: var(--leaf); }
 .metrics span { font-size: 13px; color: var(--dim); line-height: 1.35; }
 .story { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px dashed var(--line); }
@@ -270,7 +273,7 @@ kbd { font-family: var(--f-mono); font-size: 11px; border: 1px solid var(--line)
 
 /* stack */
 .stack { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.stack .group:nth-child(5) { grid-column: span 2; }
+.stack .group:nth-child(6) { grid-column: span 2; }
 .group { border: 1px solid var(--line); background: var(--jungle); padding: 20px 20px 22px; display: grid; gap: 14px; align-content: start; }
 .group h4 { font-family: var(--f-display); font-weight: 900; font-size: 22px; letter-spacing: .05em; text-transform: uppercase; color: var(--leaf); }
 .group ul { display: flex; flex-wrap: wrap; gap: 7px; }
@@ -360,6 +363,11 @@ dialog::backdrop { background: color-mix(in oklab, #000 78%, transparent); backd
 .cp-empty { padding: 16px 18px; color: var(--dim); }
 
 /* ---------- responsive ---------- */
+@media (min-width: 1021px) {
+  /* El segundo caso va en espejo: la información a la izquierda y las capturas a la derecha. */
+  .case:nth-of-type(even) .case-top { grid-template-columns: 1fr 1.25fr; }
+  .case:nth-of-type(even) .case-media { order: 2; border-right: 0; border-left: 1px dashed var(--line); }
+}
 @media (max-width: 1020px) {
   .nav-links { gap: 16px; }
   .nav-links a { font-size: 15px; }
@@ -370,7 +378,7 @@ dialog::backdrop { background: color-mix(in oklab, #000 78%, transparent); backd
   .modules ol { grid-template-columns: repeat(2, 1fr); }
   .traits ul { grid-template-columns: repeat(2, 1fr); }
   .stack { grid-template-columns: repeat(2, 1fr); }
-  .stack .group:nth-child(5) { grid-column: auto; }
+  .stack .group:nth-child(6) { grid-column: auto; }
   .stack .group:last-child { grid-column: 1 / -1; }
 }
 @media (max-width: 880px) {

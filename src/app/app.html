@@ -123,89 +123,94 @@
   <!-- ============ PROJECTS ============ -->
   <section class="sec" id="projects">
     <div class="wrap">
-      @let f = c.projects.featured;
+      @let l = c.projects.labels;
       <h2 class="h2">{{ c.projects.title }} <em>{{ c.projects.script }}</em></h2>
       <p class="lead">{{ c.projects.intro }}</p>
 
-      <article class="case">
-        <div class="case-top">
-          <div class="case-media">
-            <button type="button" class="cover" (click)="openGallery(0)">
-              <span class="browser"><i></i><i></i><i></i></span>
-              <img [src]="f.shots[0].src" [alt]="f.shots[0].caption" width="1350" height="618" loading="lazy" />
-              <span class="badge-live">{{ f.status }}</span>
-              <span class="open-gal">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1" /><path d="m3 16 5-5 4 4 3-3 6 6" /></svg>
-                {{ f.labels.gallery }} · {{ f.shots.length }}
-              </span>
-            </button>
-            <div class="thumbs">
-              @for (i of [6, 8, 9, 12]; track i) {
-                <button type="button" (click)="openGallery(i)" [attr.aria-label]="f.shots[i].caption">
-                  <img [src]="f.shots[i].src" alt="" loading="lazy" />
-                </button>
-              }
-            </div>
-            <p class="gal-note">{{ f.labels.galleryNote }}</p>
-          </div>
-          <div class="case-info">
-            <span class="eyebrow">{{ f.tag }}</span>
-            <h3>{{ f.title }}</h3>
-            <dl class="case-meta">
-              <div><dt>{{ f.labels.client }}</dt><dd>{{ f.client }}</dd></div>
-              <div><dt>{{ f.labels.role }}</dt><dd>{{ f.role }}</dd></div>
-              <div><dt>{{ f.labels.year }}</dt><dd>{{ f.year }}</dd></div>
-            </dl>
-            <div class="metrics">
-              @for (m of f.metrics; track m.label) {
-                <div><b>{{ m.value }}</b><span>{{ m.label }}</span></div>
-              }
-            </div>
-            <ul class="tags">
-              @for (s of f.tech; track s) { <li>{{ s }}</li> }
-            </ul>
-          </div>
-        </div>
-
-        <div class="modules">
-          <h4>{{ f.labels.modules }}</h4>
-          <ol>
-            @for (m of f.modules; track m.name) {
-              <li><b>{{ m.name }}</b><p>{{ m.detail }}</p></li>
-            }
-          </ol>
-        </div>
-
-        <div class="story">
-          <div><h4>{{ f.labels.problem }}</h4><p>{{ f.problem }}</p></div>
-          <div><h4>{{ f.labels.solution }}</h4><p>{{ f.solution }}</p></div>
-          <div><h4>{{ f.labels.decision }}</h4><p>{{ f.decision }}</p></div>
-          <div><h4>{{ f.labels.result }}</h4><p>{{ f.result }}</p></div>
-        </div>
-
-        <div class="arch-wrap">
-          <h4>{{ f.labels.architecture }}</h4>
-          <div class="arch" role="img" [attr.aria-label]="c.arch.browser + ' → ' + c.arch.proxy + ' → ' + c.arch.front + ' / ' + c.arch.api + ' → ' + c.arch.db + ' → ' + c.arch.backup">
-            <div class="node user">{{ c.arch.browser }}</div>
-            <div class="arrow"><span>HTTPS</span></div>
-            <div class="server">
-              <span class="server-label">{{ c.arch.server }}</span>
-              <div class="server-row">
-                <div class="node">{{ c.arch.proxy }}</div>
-                <div class="arrow"></div>
-                <div class="stack-col">
-                  <div class="node">{{ c.arch.front }}</div>
-                  <div class="node api">{{ c.arch.api }}</div>
-                </div>
-                <div class="arrow"><span>SQL</span></div>
-                <div class="node db">{{ c.arch.db }}</div>
+      @for (f of c.projects.cases; track f.id; let ci = $index) {
+        <article class="case" [id]="'case-' + f.id">
+          <div class="case-top">
+            <div class="case-media">
+              <button type="button" class="cover" (click)="openGallery(ci, 0)">
+                <span class="browser"><i></i><i></i><i></i></span>
+                <img [src]="f.shots[0].src" [alt]="f.shots[0].caption" loading="lazy" />
+                <span class="badge-live">{{ f.status }}</span>
+                <span class="open-gal">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1" /><path d="m3 16 5-5 4 4 3-3 6 6" /></svg>
+                  {{ l.gallery }} · {{ f.shots.length }}
+                </span>
+              </button>
+              <div class="thumbs">
+                @for (i of f.thumbs; track i) {
+                  <button type="button" (click)="openGallery(ci, i)" [attr.aria-label]="f.shots[i].caption">
+                    <img [src]="f.shots[i].src" alt="" loading="lazy" />
+                  </button>
+                }
               </div>
+              <p class="gal-note">{{ f.galleryNote }}</p>
             </div>
-            <div class="arrow wide"><span>{{ c.arch.backupVia }}</span></div>
-            <div class="node backup">{{ c.arch.backup }}</div>
+            <div class="case-info">
+              <span class="eyebrow">{{ f.tag }}</span>
+              <h3>{{ f.title }}</h3>
+              <dl class="case-meta">
+                <div><dt>{{ l.client }}</dt><dd>{{ f.client }}</dd></div>
+                <div><dt>{{ l.role }}</dt><dd>{{ f.role }}</dd></div>
+                <div><dt>{{ l.year }}</dt><dd>{{ f.year }}</dd></div>
+              </dl>
+              <div class="metrics">
+                @for (m of f.metrics; track m.label) {
+                  <div><b>{{ m.value }}</b><span>{{ m.label }}</span></div>
+                }
+              </div>
+              <ul class="tags">
+                @for (s of f.tech; track s) { <li>{{ s }}</li> }
+              </ul>
+              @for (k of f.links; track k.href) {
+                <a class="btn pri case-link" [href]="k.href" target="_blank" rel="noopener">{{ k.label }} ↗</a>
+              }
+            </div>
           </div>
-        </div>
-      </article>
+
+          <div class="modules">
+            <h4>{{ f.modulesTitle }}</h4>
+            <ol>
+              @for (m of f.modules; track m.name) {
+                <li><b>{{ m.name }}</b><p>{{ m.detail }}</p></li>
+              }
+            </ol>
+          </div>
+
+          <div class="story">
+            <div><h4>{{ l.problem }}</h4><p>{{ f.problem }}</p></div>
+            <div><h4>{{ l.solution }}</h4><p>{{ f.solution }}</p></div>
+            <div><h4>{{ l.decision }}</h4><p>{{ f.decision }}</p></div>
+            <div><h4>{{ l.result }}</h4><p>{{ f.result }}</p></div>
+          </div>
+
+          <div class="arch-wrap">
+            <h4>{{ f.archTitle }}</h4>
+            <div class="arch" role="img" [attr.aria-label]="f.arch.browser + ' → ' + f.arch.proxy + ' → ' + f.arch.front + ' / ' + f.arch.api + ' → ' + f.arch.db + ' → ' + f.arch.out">
+              <div class="node user">{{ f.arch.browser }}</div>
+              <div class="arrow"><span>{{ f.arch.inVia }}</span></div>
+              <div class="server">
+                <span class="server-label">{{ f.arch.server }}</span>
+                <div class="server-row">
+                  <div class="node">{{ f.arch.proxy }}</div>
+                  <div class="arrow"></div>
+                  <div class="stack-col">
+                    <div class="node">{{ f.arch.front }}</div>
+                    <div class="node api">{{ f.arch.api }}</div>
+                  </div>
+                  <div class="arrow"><span>SQL</span></div>
+                  <div class="node db">{{ f.arch.db }}</div>
+                </div>
+              </div>
+              <div class="arrow wide"><span>{{ f.arch.outVia }}</span></div>
+              <div class="node backup">{{ f.arch.out }}</div>
+            </div>
+          </div>
+        </article>
+      }
 
       <h3 class="h3">{{ c.projects.othersTitle }}</h3>
       <div class="others">
@@ -336,6 +341,6 @@
   </div>
 </footer>
 
-<app-lightbox [shots]="c.projects.featured.shots" />
+<app-lightbox [shots]="galleryShots()" />
 <app-command-palette (picked)="onPick($event)" />
 <div class="toast" role="status" aria-live="polite" [class.show]="toast()">{{ toast() }}</div>

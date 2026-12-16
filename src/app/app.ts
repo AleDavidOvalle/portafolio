@@ -32,6 +32,9 @@ export class App {
   protected readonly toast = signal('');
   protected readonly copied = signal(false);
 
+  private readonly galleryCase = signal(0);
+  protected readonly galleryShots = computed(() => this.t().projects.cases[this.galleryCase()].shots);
+
   private readonly lightbox = viewChild.required(Lightbox);
   protected readonly palette = viewChild.required(CommandPalette);
   private toastTimer?: ReturnType<typeof setTimeout>;
@@ -83,7 +86,8 @@ export class App {
     history.replaceState(null, '', '#' + id);
   }
 
-  protected openGallery(i = 0): void {
+  protected openGallery(caseIndex: number, i = 0): void {
+    this.galleryCase.set(caseIndex);
     this.lightbox().open(i);
   }
 
@@ -99,8 +103,13 @@ export class App {
   }
 
   protected onPick(id: string): void {
+    const gallery = this.t().projects.cases.findIndex((p) => id === 'gallery-' + p.id);
+    if (gallery >= 0) {
+      this.go('case-' + this.t().projects.cases[gallery].id);
+      setTimeout(() => this.openGallery(gallery), 350);
+      return;
+    }
     switch (id) {
-      case 'gallery': this.go('projects'); setTimeout(() => this.openGallery(0), 350); break;
       case 'copy-email': void this.copyEmail(); break;
       case 'cv': window.open(this.cvHref(), '_blank', 'noopener'); break;
       case 'lang': this.toggleLang(); break;

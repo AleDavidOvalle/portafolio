@@ -73,7 +73,7 @@ export class CommandPalette {
       { id: 'stack', label: t.nav.stack, group: 'sections' },
       { id: 'credentials', label: t.nav.credentials, group: 'sections' },
       { id: 'contact', label: t.nav.contact, group: 'sections' },
-      { id: 'gallery', label: t.projects.featured.labels.gallery, group: 'actions', hint: t.projects.featured.title },
+      ...t.projects.cases.map((p): PaletteItem => ({ id: 'gallery-' + p.id, label: t.projects.labels.gallery, group: 'actions', hint: p.title })),
       { id: 'copy-email', label: t.palette.copyEmail, group: 'actions' },
       { id: 'cv', label: t.palette.downloadCv, group: 'actions', hint: 'PDF' },
       { id: 'lang', label: t.palette.switchLang, group: 'actions', hint: 'ES / EN' },
